@@ -27,6 +27,7 @@ No rebuild or expired Actions artifact is needed for that rollback.
 | Python build/release/promotion/verifier tests | 59 passed | Provenance, unsafe archives, exact rollback, stale-state/target guards and HTTPS verification |
 | Original publisher self-tests | 15 passed | Existing 0.4.3 validator retained and working |
 | GitHub workflow syntax/action expressions | Passed | actionlint 1.7.12; both new workflows, unchanged publisher and inactive promotion template |
+| GitHub Actions candidate build | Passed | Run 45921724435 on the proposal branch, including the pinned Node 24 actions |
 | Matching Godot toolchain | Verified | Godot 4.6.3 stable official `7d41c59c4`, pinned executable and templates |
 | Clean-commit source import | Passed | Isolated snapshot, no source checkout fallback |
 | Web release export | Passed | Compatibility renderer, threads/PWA/extensions disabled |
@@ -41,18 +42,39 @@ both recovered source versions. Existing script UIDs and asset import identities
 are retained. The original twelve question records remain prototype content with
 explicit `teacher_reviewed: false` status.
 
-## Candidate built locally
+## Canonical review candidate built in GitHub
 
 - Candidate version: **0.5.0**.
-- Exact local source commit: `d88f89da64f4e9500d9c169172f6cf1944c6b4fc`.
+- Exact source commit: `025c9724e6f42442c8ab63b4c4f504aa364971b1`.
+- Source game tree: `cc5598ba63066e9e1d0e8ac597b30bd68caada4f`.
+- Successful [GitHub Actions run 45921724435](https://github.com/Keeeno16/Miss-Willows-Wonder-World./actions/runs/45921724435), completed at approximately **8:18 PM EST** on November 26.
+- [Downloadable review artifact](https://github.com/Keeeno16/Miss-Willows-Wonder-World./actions/runs/45921724435/artifacts/15164319620): `willow-mobile-025c9724e6f42442c8ab63b4c4f504aa364971b1`.
 - Archive: `WillowsWonders_v0.5.0_Web_Playtest.zip`.
-- Archive SHA256: `1acef1c6fc118e33da6cfa5db270c4e7130e6147d7c4403510e876199ae6346d`.
+- Game archive SHA256: `d91ec95454bcb914d9901fa4e84f72012b55c55b24a2330fee5a46ed6549acc1`.
+- Outer GitHub artifact ZIP SHA256: `ac0aabdf0a349c675143ebafdce2c38ef9f840d90098cb76498540e04ac032ce`.
 - Playable files: eight, plus generated hosting manifest/root files when staged.
 - Build output contains `release.json`, `build-report.json` and per-step logs.
 
-This identity records the actual local check, not an assumed remote CI result.
-When building a later review/main commit, its artifact must record that exact SHA;
-the source commit is never substituted after packaging.
+The game ZIP is inside the GitHub artifact download. Promotion uses the **game
+archive** digest from `release.json`, not the outer download's digest. The artifact
+is retained for thirty days; source is retained on the proposal branch.
+
+The workflow installed the pinned engine/templates, passed all Python and legacy
+publisher tests, imported the source, ran all four native suites, exported the Web
+release, started the exported pack, validated the archive, and uploaded the result.
+The later validation-record commit changes documentation only.
+
+Local clean-snapshot builds also passed. Their exported archive hashes differed
+from the GitHub-produced archive, so this record does **not** claim bit-for-bit
+reproducible Godot exports across runs. Packaging is deterministic for identical
+input bytes on the same Python/zlib toolchain. The release process deliberately
+reviews and promotes one exact produced ZIP, with its recorded hashes, rather
+than rebuilding at promotion time. A later build must be treated as a new candidate.
+
+The new workflows use verified pinned checkout v7.0.1, upload-artifact v7.0.2 and
+download-artifact v8.0.2, all targeting Node 24. The successful run verifies the
+actual GitHub-hosted runner combination. The original active publisher's action
+pin remains untouched.
 
 ## Live HTTPS audit
 

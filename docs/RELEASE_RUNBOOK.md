@@ -82,6 +82,12 @@ Its artifact is named `willow-mobile-<full source commit>` and contains:
 - `build-report.json` — completed automated checks and explicit pending device status.
 - `logs/` — import, native regression, export and pack-startup evidence.
 
+GitHub wraps these files in its own downloadable artifact ZIP. The digest used
+for approval/promotion is `release.json` → `archive.sha256` for the **inner game
+ZIP**, not the wrapper ZIP's digest. Promote the reviewed produced artifact; a
+fresh export from the same source is a new candidate and must not silently replace
+it. Pinned inputs do not promise bit-identical Godot output across runs.
+
 Candidate artifacts are retained for **30 days**. Their retention is suitable for
 review, not permanent release history. After activation, the publication branch
 retains each deployed static tree and its hashes. Rollback uses that retained Git
