@@ -5,6 +5,8 @@
 # 3. Point the existing Willow Render static site to mobile-live, publishing '.';
 #    confirm the same 0.4.3 bytes remain live before promoting any candidate.
 # 4. Replace the old automatic publisher with this manual workflow.
+# Hosting prerequisite: resolve the CDN PNG transformation documented in
+# docs/RELEASE_RUNBOOK.md and verify strict PNG integrity before activation.
 # This file alone grants no approval and cannot run from this location/extension.
 name: Publish reviewed Willow mobile release
 
@@ -82,7 +84,7 @@ jobs:
       WILLOW_MOBILE_URL: https://miss-willows-wonder-world-vrhr.onrender.com
     steps:
       - name: Check out trusted source tools at the dispatch commit, without write credentials
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: source
           ref: ${{ github.sha }}
@@ -90,7 +92,7 @@ jobs:
           persist-credentials: false
 
       - name: Check out the separate publication branch
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: publication
           ref: mobile-live
@@ -131,7 +133,7 @@ jobs:
 
       - name: Download only that verified run's candidate
         if: inputs.operation == 'promote'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ steps.candidate.outputs.artifact_name }}
           run-id: ${{ inputs.candidate_run_id }}
