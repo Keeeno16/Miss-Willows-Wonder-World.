@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "garden",
+  "title": "Storybook Garden",
+  "scene": "res://worlds/garden/garden.tscn",
+  "question_bank": "foundation",
+  "spawn": [
+    0.45,
+    0.1,
+    0.75
+  ],
+  "bounds": {
+    "x_limit": 13.0,
+    "min_z": -22.0,
+    "max_z": 10.0,
+    "respawn_y": -4.0
+  },
+  "friends": [
+    "Miss Willow",
+    "Bunny",
+    "Bird",
+    "Fox"
+  ],
+  "mentor": "Miss Willow"
+}

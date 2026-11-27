@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://characters/fox/fox.glb" id="1"]
+[ext_resource type="Script" path="res://shared/visuals/actor_life.gd" id="2"]
+
+[node name="Fox" type="Node3D"]
+script = ExtResource("2")
+kind = "fox"
+
+[node name="Model" parent="." instance=ExtResource("1")]

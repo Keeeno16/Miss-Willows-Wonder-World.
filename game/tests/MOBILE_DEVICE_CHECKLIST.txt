@@ -1,0 +1,23 @@
+IPHONE / IPAD CANDIDATE CHECK
+Record candidate version, source commit, archive SHA256, device model and iOS.
+Use the staged candidate URL. Do not replace the published baseline for this test.
+
+1. In Safari, check the launcher and in-game version against the candidate manifest.
+2. Rotate landscape. Tap to explore and Play. Record loading time and any errors.
+3. Drag the left thumbstick while tapping RUN with the other thumb.
+4. Release the run thumb: movement continues. Release the stick: movement stops.
+5. Approach each friend, tap TALK, and check large choices fit on screen.
+6. Give a wrong answer, then a correct answer. Only one star is awarded.
+7. Switch apps and return. Check for drift or stuck movement/run controls.
+8. Rotate portrait and back. Check safe input lock and preserved progress.
+9. Open Menu, scroll it, inspect Willow, and return to the same session.
+10. Check FPS at several garden positions after initial loading finishes.
+11. Check notches, home indicator and Safari bars do not cover controls.
+12. Reload: the opening menu appears; Continue restores stars, next question,
+    visited friends and settings. Test the same path/origin, not a new hostname.
+13. Turn teacher narration and gentle motion off, reload, and check both settings.
+14. Test unavailable/private browser storage: no crash; failed saving must be clear.
+15. Verify the published 0.4.3 URL/build manifest remains unchanged throughout.
+
+Teacher recordings are absent. This is teacher-review content, not an approved
+independent learning release. Native/desktop checks are not physical-device tests.

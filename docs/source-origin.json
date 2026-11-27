@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "candidate_version": "0.5.0",
+  "candidate_source_archive": {
+    "name": "WillowsWonders_v0.5.0_Foundation_Source.zip",
+    "sha256": "599fc91021759caeb11e278a6db6069468969c11e2c237a5172ca5c490b38401",
+    "bytes": 2731743
+  },
+  "baseline_source_archive": {
+    "name": "WillowsWonders_v0.4.3_iPhone_iPad_Source.zip",
+    "sha256": "3fe698c59e8011f66bf21822da0b2b954b8384a8a40b70a84f355d5f4d277fe0",
+    "bytes": 2714002
+  },
+  "imported_prefix": "WillowsWonders/CURRENT/",
+  "canonical_project": "game/project.godot",
+  "status": "review proposal; not published",
+  "omitted": [
+    "CURRENT/docs/ historical reports, screenshots and recorded logs (retained in original archive)",
+    "VERSION.txt and START_HERE.txt (obsolete duplicate instructions)",
+    "tools/validate_release.py (stale 0.4.2 lexical tests; native suites retained)",
+    "Outer ARCHIVE/, INCOMING/ and SOURCE_MATERIALS/ placeholder folders"
+  ],
+  "path_map": {
+    "scripts/world.gd": "app/game.gd",
+    "scripts/progress_store.gd": "app/progress_store.gd",
+    "scripts/ui/character_viewer.gd": "ui/character_viewer.gd",
+    "scripts/ui/mobile_controls.gd": "ui/mobile_controls.gd",
+    "scripts/ui/reward_icon.gd": "ui/reward_icon.gd",
+    "scripts/visuals/actor_life.gd": "shared/visuals/actor_life.gd",
+    "scenes/world.tscn": "worlds/garden/garden.tscn",
+    "scenes/environment/garden.tscn": "worlds/garden/landscape.tscn",
+    "assets/models/storybook_garden.glb": "worlds/garden/storybook_garden.glb",
+    "assets/environment/garden_daylight.tres": "worlds/garden/daylight.tres",
+    "data/questions.json": "content/questions/foundation.json",
+    "scenes/characters/child.tscn": "characters/child/child.tscn",
+    "assets/models/child.glb": "characters/child/child.glb",
+    "scenes/characters/miss_willow.tscn": "characters/miss_willow/miss_willow.tscn",
+    "assets/models/miss_willow.glb": "characters/miss_willow/miss_willow.glb",
+    "scenes/characters/bunny.tscn": "characters/bunny/bunny.tscn",
+    "assets/models/bunny.glb": "characters/bunny/bunny.glb",
+    "scenes/characters/bird.tscn": "characters/bird/bird.tscn",
+    "assets/models/bird.glb": "characters/bird/bird.glb",
+    "scenes/characters/fox.tscn": "characters/fox/fox.tscn",
+    "assets/models/fox.glb": "characters/fox/fox.glb"
+  },
+  "import_settings": "Original asset .import UID and import options retained; resource/cache paths updated to the feature folders.",
+  "preserved_assets": {
+    "worlds/garden/storybook_garden.glb": {
+      "sha256": "9dd874d6f94f28a79847716997a70e33a3e13a5bfbf19cf8babe058a88f73f50",
+      "bytes": 2343800,
+      "identical_to_043_source": true
+    },
+    "worlds/garden/daylight.tres": {
+      "sha256": "eca6e041b1f3014afb0cd4c55541d50a98fc8db06720cef2be35463940d6d5e0",
+      "bytes": 825,
+      "identical_to_043_source": true
+    },
+    "characters/child/child.glb": {
+      "sha256": "104c6cdb1db2457298e5f8b79de4324d0fcd73f5e15b244cd3e1019f7c849910",
+      "bytes": 219324,
+      "identical_to_043_source": true
+    },
+    "characters/miss_willow/miss_willow.glb": {
+      "sha256": "2f0b68619d43f657feb7a8f7f1cf38bf0e7d3d3e9e93718ad45d98a124ea7450",
+      "bytes": 1612716,
+      "identical_to_043_source": true
+    },
+    "characters/bunny/bunny.glb": {
+      "sha256": "a5a0961bd7724d9d8d70481ef38e213ca9fbe668778beb2029878276cede127c",
+      "bytes": 94660,
+      "identical_to_043_source": true
+    },
+    "characters/bird/bird.glb": {
+      "sha256": "a30e7430453a5b8cb0dfc6f211bd22e290d872d6bf0304875e6f210cd3c53b13",
+      "bytes": 73020,
+      "identical_to_043_source": true
+    },
+    "characters/fox/fox.glb": {
+      "sha256": "0154b892b98dd066a68d284338e4d4dc1c9bd8593f91758c6ff938aaa9ae8c62",
+      "bytes": 109884,
+      "identical_to_043_source": true
+    },
+    "audio/sfx/star.wav": {
+      "sha256": "7c1f2988c5dc3fedfdc02cbb36ee708e13abee2bfe28b9308f6418a8472cf4c6",
+      "bytes": 96044,
+      "identical_to_043_source": true
+    }
+  },
+  "preserved_gdscript_uids": [
+    "app/progress_store.gd.uid",
+    "ui/character_viewer.gd.uid",
+    "ui/mobile_controls.gd.uid",
+    "ui/reward_icon.gd.uid",
+    "shared/visuals/actor_life.gd.uid",
+    "app/game.gd.uid",
+    "tests/foundation_regression.gd.uid",
+    "tests/mobile_regression.gd.uid",
+    "tests/regression.gd.uid"
+  ]
+}

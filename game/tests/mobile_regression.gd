@@ -1,0 +1,123 @@
+extends SceneTree
+var passed := 0
+var failed := 0
+func _initialize() -> void:
+	call_deferred("_run")
+func check(ok: bool, description: String) -> void:
+	if ok:
+		passed += 1
+		print("PASS: " + description)
+	else:
+		failed += 1
+		push_error("FAIL: " + description)
+func frames(count: int = 3) -> void:
+	for i in range(count): await process_frame
+func touch(index: int, point: Vector2, down: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = point
+	event.pressed = down
+	root.push_input(event, true)
+func _run() -> void:
+	var store = preload("res://app/progress_store.gd")
+	store.save_path = "user://test_mobile_regression_050.json"
+	DirAccess.remove_absolute(store.save_path)
+	root.size = Vector2i(844, 390)
+	var world = load("res://app/game.tscn").instantiate()
+	root.add_child(world)
+	world._begin_play()
+	await frames(5)
+	world.set_physics_process(false)
+	check(world.mobile_mode, "Mobile preview flag activates touch interface")
+	var pad = world.mobile_controls
+	check(is_instance_valid(pad) and pad.enabled, "Thumbstick is enabled during exploration")
+	check(not world.ui_pad.visible and not world.quest_card.visible, "Desktop movement row and large quest card hidden")
+	check(root.get_visible_rect().encloses(world.compact_header.get_global_rect()), "Compact header fits phone landscape")
+	check(root.get_visible_rect().encloses(pad.talk_rect), "Talk target inside phone viewport")
+	check(pad.run_rect.size.y >= 60 and pad.talk_rect.size.y >= 70, "Action areas are large enough in logical pixels")
+	check(pad._press(4, pad.stick_center), "Finger 4 acquires joystick")
+	pad._stick(pad.stick_center + Vector2(66, 0))
+	check(world.touch_motion.x > 0.99, "Joystick right motion reaches the game")
+	check(pad._press(8, pad.run_rect.get_center()), "Finger 8 independently toggles run")
+	check(world.touch_run and pad.run_selected, "Run toggle visible and active")
+	check(world._movement_speed(true, false) == world.RUN_SPEED, "Touch run selects the existing run speed")
+	pad._release(8)
+	check(pad.pointer_id == 4 and world.touch_motion.x > 0.99, "Releasing run finger does not stop the movement thumb")
+	pad._release(4)
+	check(world.touch_motion == Vector2.ZERO, "Releasing movement finger stops the joystick")
+	check(world._movement_speed(false, false) == world.WALK_SPEED and not world.run_active, "Run toggle alone never moves the player")
+	pad._press(8, pad.run_rect.get_center())
+	check(not world.touch_run, "Second run tap turns running off")
+	pad._press(4, pad.stick_center)
+	pad._stick(pad.stick_center + Vector2(3, 0))
+	check(world.touch_motion == Vector2.ZERO, "Small thumb motions stay within the dead zone")
+	pad._stick(pad.stick_center + Vector2(1000, -1000))
+	check(world.touch_motion.length() <= 1.001, "Diagonal and out-of-area drags cannot boost maximum speed")
+	world.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	world._update_mobile_controls()
+	check(world.touch_motion == Vector2.ZERO and not world.touch_run and pad.pointer_id == -1, "Focus loss clears joystick ownership and run toggle")
+	check(not pad.enabled, "Unfocused controls are disabled")
+	world.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_IN)
+	world._update_mobile_controls()
+	check(pad.enabled and world.touch_motion == Vector2.ZERO, "Returning to the game starts neutral")
+	# Route real engine touch events through _input, not only helper methods.
+	touch(11, pad.stick_center + Vector2(45, 0), true)
+	check(pad.pointer_id == 11 and world.touch_motion.x > 0.1, "Engine touch event acquires movement thumb")
+	touch(15, pad.run_rect.get_center(), true)
+	check(world.touch_run, "Engine second-finger event activates Run")
+	touch(15, pad.run_rect.get_center(), false)
+	check(pad.pointer_id == 11 and world.touch_motion.x > 0.1, "Engine second-finger release preserves steering")
+	var drag := InputEventScreenDrag.new()
+	drag.index = 11
+	drag.position = pad.stick_center + Vector2(-66, 0)
+	root.push_input(drag, true)
+	check(world.touch_motion.x < -0.99, "Engine drag event changes thumbstick direction")
+	touch(11, drag.position, false)
+	check(world.touch_motion == Vector2.ZERO, "Engine movement-finger release stops steering")
+	world._reset_movement()
+	world.player.position = Vector3(-3, 0.1, -2)
+	pad._press(3, pad.stick_center)
+	pad._stick(pad.stick_center + Vector2(66, 0))
+	pad._press(7, pad.talk_rect.get_center())
+	world._update_mobile_controls()
+	await frames(5)
+	check(world.question_panel.visible, "Second thumb can open a lesson while steering")
+	check(world.touch_motion == Vector2.ZERO and not pad.enabled, "Lesson entry neutralizes and hides controls")
+	check(root.get_visible_rect().encloses(world.question_panel.get_global_rect()), "Phone lesson card stays within viewport")
+	world.answer_box.get_child(1).pressed.emit()
+	await frames(4)
+	check(world.question_feedback.visible and world.stars == 0, "Wrong answer remains visible without a reward")
+	check(root.get_visible_rect().encloses(world.question_panel.get_global_rect()), "Retry feedback also fits the phone")
+	world.answer_box.get_child(0).pressed.emit()
+	world._update_mobile_controls()
+	check(world.stars == 1 and pad.enabled, "Correct answer awards one star and restores controls")
+	world._show_help()
+	await frames(4)
+	check(root.get_visible_rect().encloses(world.help_panel.get_global_rect()), "Phone menu stays within viewport")
+	world._close_help()
+	root.size = Vector2i(390, 844)
+	await frames(5)
+	check(world.mobile_portrait and world.rotate_panel.visible, "Portrait orientation displays rotation guidance")
+	check(world._modal_is_open() and not pad.enabled, "Portrait orientation locks gameplay input")
+	root.size = Vector2i(1024, 768)
+	await frames(5)
+	check(not world.mobile_portrait and not world.rotate_panel.visible and pad.enabled, "iPad landscape restores controls without latched input")
+	world.player.position = Vector3(-3, 0.1, -2)
+	world._interact()
+	await frames(4)
+	check(root.get_visible_rect().encloses(world.question_panel.get_global_rect()), "iPad lesson card fits")
+	world._close_question()
+	world._open_character_viewer()
+	await frames(5)
+	check(world.character_viewer.visible and world._modal_is_open(), "Mobile menu can open the actual character viewer")
+	world.character_viewer.close_view()
+	await frames(3)
+	check(not world._modal_is_open() and world.stars == 1, "Closing character viewer preserves progress")
+	# Let the audio server release playback before terminating this short test.
+	world.sfx_player.stop()
+	world.sfx_player.stream = null
+	await create_timer(0.1).timeout
+	world.queue_free()
+	await frames()
+	print("MOBILE RESULT: %d passed; %d failed" % [passed, failed])
+	quit.call_deferred(1 if failed else 0)

@@ -1,0 +1,87 @@
+{
+  "archive": {
+    "bytes": 14729428,
+    "filename": "WillowsWonders_v0.4.3_Web_Playtest.zip",
+    "sha256": "059c322df83cf7aa40579b2a9ab468c8e3b0d9edeae78c4bacbb6d996c14f4b8"
+  },
+  "files": {
+    "GODOT_THIRD_PARTY_NOTICES.txt": {
+      "bytes": 95721,
+      "sha256": "eb47dbc9c00fca084f2e8b5a87eaf7683197c8cee78200347dc10e754c5a9acc"
+    },
+    "HOSTING_README.txt": {
+      "bytes": 1383,
+      "sha256": "bbdffc966fd22505fd4a8d188ce523674c811b2a06184401e86d57f0b2dc0969"
+    },
+    "VALIDATION.txt": {
+      "bytes": 3279,
+      "sha256": "d9905a39896a2867ba0c9770aed0d0721c0bbb7adcbc65e30b02071f278d39ef"
+    },
+    "index.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "index.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index.html": {
+      "bytes": 6010,
+      "sha256": "4929115d3f30e9c04df18b0cd06c03fae29fa14e1d892f717788281d1d713061"
+    },
+    "index.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "index.pck": {
+      "bytes": 5248948,
+      "sha256": "97278db9c0c15fe3151714ce38678cb329e407922880def71bea4890b861dda5"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "index.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "godot_version": "4.6.3",
+  "hosting_files": {
+    "index.html": {
+      "bytes": 593,
+      "sha256": "e2b500a70e059756419747c9f4117f6a18601aac69e32add2453c49553340a1f",
+      "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<meta http-equiv=\"refresh\" content=\"0;url=./mobile/\">\n<title>Willow's Wonders - Mobile Playtest 0.4.3</title>\n<style>body{font-family:system-ui;background:#fff6e3;color:#274f43;padding:2rem}a{color:inherit}</style>\n</head><body><h1>Willow's Wonders</h1><p><a href=\"./mobile/\">Open the iPhone and iPad playtest</a></p>\n<p>Version 0.4.3. Early test build; progress is session-only.</p></body></html>\n"
+    },
+    "mobile/build.json": {
+      "bytes": 1426,
+      "sha256": "d48f3d3e03125f7c0a97694c9469fe061f19f933bc01736a2fe5a1e410e79686",
+      "text": "{\n  \"version\": \"0.4.3\",\n  \"release_archive_sha256\": \"059c322df83cf7aa40579b2a9ab468c8e3b0d9edeae78c4bacbb6d996c14f4b8\",\n  \"source_commit\": \"95344936074c519e6c979da5bf1ec61b6fae4efc\",\n  \"files\": {\n    \"index.html\": {\n      \"bytes\": 6010,\n      \"sha256\": \"4929115d3f30e9c04df18b0cd06c03fae29fa14e1d892f717788281d1d713061\"\n    },\n    \"index.js\": {\n      \"bytes\": 315759,\n      \"sha256\": \"e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981\"\n    },\n    \"index.wasm\": {\n      \"bytes\": 37700666,\n      \"sha256\": \"26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6\"\n    },\n    \"index.pck\": {\n      \"bytes\": 5248948,\n      \"sha256\": \"97278db9c0c15fe3151714ce38678cb329e407922880def71bea4890b861dda5\"\n    },\n    \"index.png\": {\n      \"bytes\": 21443,\n      \"sha256\": \"3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e\"\n    },\n    \"index.audio.worklet.js\": {\n      \"bytes\": 7298,\n      \"sha256\": \"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3\"\n    },\n    \"index.audio.position.worklet.js\": {\n      \"bytes\": 2973,\n      \"sha256\": \"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8\"\n    },\n    \"GODOT_THIRD_PARTY_NOTICES.txt\": {\n      \"bytes\": 95721,\n      \"sha256\": \"eb47dbc9c00fca084f2e8b5a87eaf7683197c8cee78200347dc10e754c5a9acc\"\n    }\n  },\n  \"physical_iphone_ipad_test\": \"pending\",\n  \"progress\": \"session-only\",\n  \"teacher_voice_recordings_included\": false\n}\n"
+    },
+    "robots.txt": {
+      "bytes": 26,
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "text": "User-agent: *\nDisallow: /\n"
+    }
+  },
+  "kind": "godot-web",
+  "project": "willows-wonders",
+  "provenance": {
+    "note": "This commit uploaded an already-built ZIP. The original Godot source commit is unknown; do not treat the upload commit as build provenance.",
+    "source_status": "unavailable",
+    "upload_commit": "95344936074c519e6c979da5bf1ec61b6fae4efc"
+  },
+  "published_files": [
+    "GODOT_THIRD_PARTY_NOTICES.txt",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "schema": 1,
+  "source_commit": null,
+  "version": "0.4.3"
+}

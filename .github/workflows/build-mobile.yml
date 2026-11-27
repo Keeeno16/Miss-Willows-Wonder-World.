@@ -1,0 +1,65 @@
+name: Reusable Willow mobile candidate build
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact triggering commit without write credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Test release validation, rollback and promotion guards
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 .deployment/publish_mobile.py --self-test
+
+      - name: Verify the preserved original 0.4.3 archive
+        run: >-
+          python3 .deployment/release.py validate
+          --manifest releases/0.4.3.json
+          --archive WillowsWonders_v0.4.3_Web_Playtest.zip
+
+      - name: Install the pinned Godot engine and matching Web templates
+        run: python3 .deployment/toolchain.py install --directory .toolchain/godot
+
+      - name: Import, test, export and package the exact source commit
+        env:
+          WILLOW_SOURCE_COMMIT: ${{ github.sha }}
+        run: >-
+          python3 .deployment/build_mobile.py
+          --toolchain .toolchain/godot
+          --source-commit "$WILLOW_SOURCE_COMMIT"
+          --output-dir build/candidate
+
+      - name: Upload the reviewable candidate and test logs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: willow-mobile-${{ github.sha }}
+          path: build/candidate/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: Summarize the candidate; this job cannot publish
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          manifest = json.loads(Path('build/candidate/release.json').read_text())
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Willow mobile candidate\n\n')
+              summary.write('Version: ' + manifest['version'] + '\n\n')
+              summary.write('Source commit: `' + manifest['source_commit'] + '`\n\n')
+              summary.write('Archive SHA256: `' + manifest['archive']['sha256'] + '`\n\n')
+              summary.write('Godot import, native regressions, Web export, and archive validation passed.\n\n')
+              summary.write('Live publishing was not changed. Browser execution and physical iPhone/iPad testing remain separate checks.\n')
+          PY

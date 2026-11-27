@@ -1,0 +1,24 @@
+CANDIDATE LOCAL ACCEPTANCE — NOT YET EXECUTED HERE
+
+[ ] Import game/project.godot; wait for model import; F5 starts the garden.
+[ ] Header identifies the candidate version from project.godot.
+[ ] No SCRIPT ERROR / ERROR appears in Godot Output or Debugger.
+[ ] Miss Willow has light-brown skin, brown twists, gold glasses and a pink dress.
+[ ] Inspect front, sides and rear for facial/hair/clothing overlap.
+[ ] Head turns, blinks and waves remain smooth at normal gameplay distance.
+[ ] F2 / Meet Miss Willow opens a full-body local 3D view.
+[ ] Turn left/right rotates her; Face close-up moves in; Full body moves back out.
+[ ] Wave animates her arm; Pause pose gives a still view; Animate pose resumes.
+[ ] W/Shift cannot move the explorer while viewing the character.
+[ ] Escape / F2 / Back to garden returns to the same position, stars and lesson index.
+[ ] F2 during a question does not discard or open a second lesson.
+[ ] Test 800x450 and 1280x720 windows; viewer controls wrap without clipping.
+[ ] Running still reaches the faster speed only while Shift is held and movement is allowed.
+[ ] Answer wrong then correct: feedback stays readable; one star is awarded.
+[ ] Focus change while running does not leave stuck input when returning.
+[ ] Closing and reopening the viewer does not leave Shift stuck or a hidden overlay active.
+[ ] Existing teacher WAV/OGG/MP3 clips still play when supplied; missing audio is nonfatal.
+
+[ ] Reload and Continue restore stars, next question, visited friends and settings.
+[ ] A failed save shows a clear message; no device/cloud portability is implied.
+Viewing Miss Willow inside the game must preserve the current session.

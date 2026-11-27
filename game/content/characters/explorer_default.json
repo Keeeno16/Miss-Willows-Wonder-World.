@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "explorer_default",
+  "label": "Explorer",
+  "scene": "res://characters/child/child.tscn",
+  "material_overrides": []
+}

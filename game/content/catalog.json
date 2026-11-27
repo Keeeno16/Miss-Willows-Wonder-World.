@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "default_world": "garden",
+  "default_appearance": "explorer_default",
+  "worlds": [
+    "res://content/worlds/garden.json"
+  ],
+  "question_banks": [
+    "res://content/questions/foundation.json"
+  ],
+  "appearances": [
+    "res://content/characters/explorer_default.json"
+  ]
+}

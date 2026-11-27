@@ -1,0 +1,37 @@
+name: Check Willow mobile candidate
+
+on:
+  push:
+    branches: [main, 'proposal/reusable-releases', 'willow/**']
+    paths:
+      - 'game/**'
+      - '.deployment/**'
+      - 'tests/**'
+      - 'releases/**'
+      - '.github/workflows/build-mobile.yml'
+      - '.github/workflows/check-mobile.yml'
+      - '.gitattributes'
+      - '.gitignore'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game/**'
+      - '.deployment/**'
+      - 'tests/**'
+      - 'releases/**'
+      - '.github/workflows/build-mobile.yml'
+      - '.github/workflows/check-mobile.yml'
+      - '.gitattributes'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: willow-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    uses: ./.github/workflows/build-mobile.yml

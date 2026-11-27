@@ -1,0 +1,15 @@
+# Generated Godot cache; keep project.godot, scenes and authored assets.
+.godot/
+# Local credentials and OS cruft must not enter version control.
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+# Python tool caches and test outputs
+__pycache__/
+*.pyc
+native_test_output/
+# Keep original teacher consent / training samples outside the game source.
+# Transient native check logs
+/tests/*.log

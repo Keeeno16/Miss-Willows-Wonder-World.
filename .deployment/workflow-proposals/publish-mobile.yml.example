@@ -1,0 +1,197 @@
+# INACTIVE PROPOSAL. Do not copy into .github/workflows or replace the legacy
+# workflow until the user approves activation and the documented setup is done:
+# 1. Bootstrap mobile-live with the exact 0.4.3 staged static tree.
+# 2. Configure mobile-production environment approval and main-only deployment.
+# 3. Point the existing Willow Render static site to mobile-live, publishing '.';
+#    confirm the same 0.4.3 bytes remain live before promoting any candidate.
+# 4. Replace the old automatic publisher with this manual workflow.
+# This file alone grants no approval and cannot run from this location/extension.
+name: Publish reviewed Willow mobile release
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Promote a candidate, or restore an ancestor of mobile-live
+        type: choice
+        options: [promote, rollback]
+        required: true
+      candidate_run_id:
+        description: Successful main check-mobile.yml run ID (promote only)
+        type: string
+        required: false
+      source_commit:
+        description: Full source SHA from that candidate run (promote only)
+        type: string
+        required: false
+      release_sha256:
+        description: Reviewed ZIP SHA256 to publish or restore
+        type: string
+        required: true
+      expected_live_commit:
+        description: Current full mobile-live commit SHA; stale values fail
+        type: string
+        required: true
+      expected_live_sha256:
+        description: Current /mobile/build.json release_archive_sha256
+        type: string
+        required: true
+      rollback_commit:
+        description: Retained full mobile-live commit SHA (rollback only)
+        type: string
+        required: false
+      device_tests_passed:
+        description: This exact candidate passed real iPhone AND iPad tests
+        type: boolean
+        default: false
+      confirmation:
+        description: Type PUBLISH WILLOW for promotion or ROLLBACK WILLOW for rollback
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: willow-mobile-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.repository == 'Keeeno16/Miss-Willows-Wonder-World.'
+    environment: mobile-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPERATION: ${{ inputs.operation }}
+      RUN_ID: ${{ inputs.candidate_run_id }}
+      SOURCE_COMMIT: ${{ inputs.source_commit }}
+      RELEASE_SHA256: ${{ inputs.release_sha256 }}
+      EXPECTED_LIVE_COMMIT: ${{ inputs.expected_live_commit }}
+      EXPECTED_LIVE_SHA256: ${{ inputs.expected_live_sha256 }}
+      ROLLBACK_COMMIT: ${{ inputs.rollback_commit }}
+      DEVICE_TESTS_PASSED: ${{ inputs.device_tests_passed }}
+      CONFIRMATION: ${{ inputs.confirmation }}
+      WILLOW_MOBILE_URL: https://miss-willows-wonder-world-vrhr.onrender.com
+    steps:
+      - name: Check out trusted source tools at the dispatch commit, without write credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: source
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the separate publication branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: publication
+          ref: mobile-live
+          fetch-depth: 0
+
+      - name: Refuse stale publication state or missing explicit approval
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'source/.deployment')
+          import promotion
+          operation = os.environ['OPERATION']
+          if operation not in ('promote', 'rollback'):
+              raise SystemExit('Unsupported operation')
+          promotion._sha(os.environ['RELEASE_SHA256'], archive=True)
+          promotion._confirmation(True, os.environ['CONFIRMATION'],
+              'PUBLISH WILLOW' if operation == 'promote' else 'ROLLBACK WILLOW',
+              operation == 'rollback' or os.environ['DEVICE_TESTS_PASSED'] == 'true')
+          promotion.check_publication(Path('publication'), os.environ['EXPECTED_LIVE_COMMIT'],
+              os.environ['EXPECTED_LIVE_SHA256'])
+          PY
+
+      - name: Verify the current live site matches the expected publication before changing it
+        run: >-
+          python3 source/.deployment/verify_live.py
+          --site-directory publication --url "$WILLOW_MOBILE_URL"
+          --attempts 1
+
+      - name: Authenticate the successful candidate run and exact artifact name
+        if: inputs.operation == 'promote'
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 source/.deployment/promotion.py check-run
+          --run-id "$RUN_ID" --source-commit "$SOURCE_COMMIT"
+
+      - name: Download only that verified run's candidate
+        if: inputs.operation == 'promote'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ steps.candidate.outputs.artifact_name }}
+          run-id: ${{ inputs.candidate_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: candidate
+
+      - name: Validate everything before replacing only the local static files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'source/.deployment')
+          import promotion, release
+          common = dict(publication=Path('publication'),
+              expected_release=os.environ['RELEASE_SHA256'],
+              expected_live_commit=os.environ['EXPECTED_LIVE_COMMIT'],
+              expected_live_archive=os.environ['EXPECTED_LIVE_SHA256'],
+              apply=True, confirmation=os.environ['CONFIRMATION'])
+          if os.environ['OPERATION'] == 'promote':
+              manifest_path = Path('candidate/release.json')
+              manifest = release._json(release._read_file(manifest_path, release.MAX_MANIFEST))
+              release.validate_manifest(manifest)
+              result = promotion.promote(source=Path('source'), manifest_path=manifest_path,
+                  archive_path=Path('candidate') / manifest['archive']['filename'],
+                  run_id=int(os.environ['RUN_ID']), source_commit=os.environ['SOURCE_COMMIT'],
+                  device_tests_passed=os.environ['DEVICE_TESTS_PASSED'] == 'true', **common)
+          else:
+              result = promotion.rollback(rollback_commit=os.environ['ROLLBACK_COMMIT'], **common)
+          Path(os.environ['RUNNER_TEMP'], 'willow-promotion.json').write_text(json.dumps(result, indent=2) + '\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Reviewed static publication\n\n')
+              summary.write('Operation: ' + result['operation'] + '\n\nVersion: ' + result['version'] + '\n\n')
+              summary.write('Archive SHA256: `' + result['archive_sha256'] + '`\n\n')
+              summary.write('Previous publication commit: `' + result['expected_publication_commit'] + '`\n\n')
+          PY
+
+      - name: Commit the verified static tree and push without force
+        run: |
+          set -euo pipefail
+          git -C publication config user.name 'Willow Mobile Publisher'
+          git -C publication config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C publication add -- mobile index.html robots.txt
+          if git -C publication diff --cached --quiet; then
+            echo 'This exact static tree is already the publication head.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            git -C publication commit -m "Willow $OPERATION reviewed archive $RELEASE_SHA256"
+            # A concurrent branch update fails this push. Never force, merge, or retry blindly.
+            git -C publication push origin HEAD:refs/heads/mobile-live
+          fi
+
+      - name: Verify Render serves the exact static tree over HTTPS
+        run: >-
+          python3 source/.deployment/verify_live.py
+          --site-directory publication --url "$WILLOW_MOBILE_URL"
+          --attempts 4 --delay 15
+
+      - name: Record verification scope
+        run: |
+          echo 'Live HTTPS file sizes, hashes and MIME types match the approved static tree.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This verification does not execute WebAssembly or replace physical iPhone/iPad testing.' >> "$GITHUB_STEP_SUMMARY"

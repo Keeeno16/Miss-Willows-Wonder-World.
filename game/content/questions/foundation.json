@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "id": "foundation",
+  "questions": [
+    {
+      "id": "m",
+      "prompt": "Which letter represents the /m/ sound?",
+      "choices": [
+        "m",
+        "s",
+        "t"
+      ],
+      "correct": 0,
+      "voice_key": "question_m",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "s",
+      "prompt": "Which letter represents the /s/ sound?",
+      "choices": [
+        "a",
+        "s",
+        "m"
+      ],
+      "correct": 1,
+      "voice_key": "question_s",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "mat",
+      "prompt": "Which word is spelled m-a-t?",
+      "choices": [
+        "mat",
+        "sat",
+        "map"
+      ],
+      "correct": 0,
+      "voice_key": "question_mat",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "t",
+      "prompt": "Which letter represents the /t/ sound?",
+      "choices": [
+        "s",
+        "m",
+        "t"
+      ],
+      "correct": 2,
+      "voice_key": "question_t",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "map",
+      "prompt": "Which word is spelled m-a-p?",
+      "choices": [
+        "mat",
+        "map",
+        "sat"
+      ],
+      "correct": 1,
+      "voice_key": "question_map",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "sat",
+      "prompt": "Which word is spelled s-a-t?",
+      "choices": [
+        "sat",
+        "mat",
+        "sit"
+      ],
+      "correct": 0,
+      "voice_key": "question_sat",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "sit",
+      "prompt": "Which word is spelled s-i-t?",
+      "choices": [
+        "sat",
+        "sip",
+        "sit"
+      ],
+      "correct": 2,
+      "voice_key": "question_sit",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "sip",
+      "prompt": "Which word is spelled s-i-p?",
+      "choices": [
+        "sit",
+        "sip",
+        "tip"
+      ],
+      "correct": 1,
+      "voice_key": "question_sip",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "tap",
+      "prompt": "Which word is spelled t-a-p?",
+      "choices": [
+        "tap",
+        "tip",
+        "map"
+      ],
+      "correct": 0,
+      "voice_key": "question_tap",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "tip",
+      "prompt": "Which word is spelled t-i-p?",
+      "choices": [
+        "tap",
+        "sip",
+        "tip"
+      ],
+      "correct": 2,
+      "voice_key": "question_tip",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "pat",
+      "prompt": "Which word is spelled p-a-t?",
+      "choices": [
+        "tap",
+        "pat",
+        "mat"
+      ],
+      "correct": 1,
+      "voice_key": "question_pat",
+      "teacher_reviewed": false
+    },
+    {
+      "id": "pit",
+      "prompt": "Which word is spelled p-i-t?",
+      "choices": [
+        "pit",
+        "pat",
+        "sit"
+      ],
+      "correct": 0,
+      "voice_key": "question_pit",
+      "teacher_reviewed": false
+    }
+  ]
+}

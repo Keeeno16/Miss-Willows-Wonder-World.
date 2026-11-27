@@ -1,0 +1,18 @@
+[gd_scene load_steps=7 format=3]
+[ext_resource type="Script" path="res://worlds/garden/garden.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://worlds/garden/landscape.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://characters/miss_willow/miss_willow.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://characters/bunny/bunny.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://characters/bird/bird.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://characters/fox/fox.tscn" id="6"]
+[node name="StorybookGarden" type="Node3D"]
+script = ExtResource("1_world")
+[node name="Garden" parent="." instance=ExtResource("2")]
+[node name="Miss Willow" parent="." instance=ExtResource("3")]
+position = Vector3(-1.7, 0, -3.3)
+[node name="Bunny" parent="." instance=ExtResource("4")]
+position = Vector3(-3.3, 0, -1.3)
+[node name="Bird" parent="." instance=ExtResource("5")]
+position = Vector3(2.5, 0, -3.8)
+[node name="Fox" parent="." instance=ExtResource("6")]
+position = Vector3(2.8, 0, -8)

@@ -1,0 +1,11 @@
+# Generated build outputs and machine-local Godot state.
+.toolchain/
+build/
+dist/
+**/.godot/
+**/__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+# Godot import settings and GDScript .uid files are source; keep tracking them.
+# The original 0.4.3 ZIP and mobile/ are intentionally retained for rollback.

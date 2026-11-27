@@ -1,0 +1,23 @@
+* text=auto
+*.gd text eol=lf
+*.uid text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.cfg text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.glb binary
+*.wav binary
+*.png binary
+*.pck binary
+*.wasm binary
+*.zip binary
+# Preserve the original publication byte-for-byte, including on Windows.
+/mobile/** -text
+/index.html -text
+/robots.txt -text
+/.deployment/publish_mobile.py -text
+/.github/workflows/publish-mobile.yml -text
